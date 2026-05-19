@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bài Giảng Ma Trận Nghịch Đảo & AI</title>
+
+  <!-- MathJax -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(','\\)']],
+        displayMath: [['\\[','\\]']]
+      }
+    };
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f7fb;
+      color:#222;
+      line-height:1.7;
+    }
+
+    header{
+      background:linear-gradient(135deg,#1e3c72,#2a5298);
+      color:white;
+      padding:40px;
+      text-align:center;
+    }
+
+    header h1{
+      font-size:42px;
+      margin-bottom:10px;
+    }
+
+    header p{
+      font-size:18px;
+      opacity:0.95;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+      padding:30px 0;
+    }
+
+    section{
+      background:white;
+      padding:30px;
+      margin-bottom:30px;
+      border-radius:15px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    h2{
+      color:#1e3c72;
+      margin-bottom:20px;
+      border-left:6px solid #2a5298;
+      padding-left:15px;
+    }
+
+    h3{
+      margin-top:20px;
+      color:#2a5298;
+    }
+
+    .highlight{
+      background:#eef4ff;
+      padding:15px;
+      border-left:5px solid #2a5298;
+      margin:15px 0;
+      border-radius:8px;
+    }
+
+    .formula{
+      background:#f8f9fc;
+      padding:20px;
+      border-radius:10px;
+      margin:20px 0;
+      overflow-x:auto;
+    }
+
+    ul{
+      margin-left:25px;
+    }
+
+    .quiz-container{
+      margin-top:30px;
+    }
+
+    .question{
+      margin-bottom:35px;
+      padding:25px;
+      border-radius:12px;
+      background:#fafafa;
+      border:2px solid #ddd;
+    }
+
+    .question h3{
+      margin-bottom:15px;
+    }
+
+    .option{
+      display:block;
+      width:100%;
+      padding:12px;
+      margin:10px 0;
+      border:none;
+      border-radius:8px;
+      background:#e9edf5;
+      cursor:pointer;
+      text-align:left;
+      transition:0.3s;
+      font-size:16px;
+    }
+
+    .option:hover{
+      background:#dce6f7;
+    }
+
+    .correct{
+      background:#2ecc71 !important;
+      color:white;
+    }
+
+    .wrong{
+      background:#e74c3c !important;
+      color:white;
+    }
+
+    .answer-box{
+      margin-top:15px;
+      padding:15px;
+      border-radius:10px;
+      display:none;
+      background:#f0f4ff;
+      border-left:5px solid #2a5298;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      background:#1e3c72;
+      color:white;
+      margin-top:40px;
+    }
+
+    .difficulty{
+      display:inline-block;
+      padding:5px 12px;
+      border-radius:20px;
+      color:white;
+      font-size:14px;
+      margin-bottom:10px;
+    }
+
+    .easy{
+      background:#27ae60;
+    }
+
+    .medium{
+      background:#f39c12;
+    }
+
+    .hard{
+      background:#c0392b;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>BÀI GIẢNG MA TRẬN NGHỊCH ĐẢO & AI</h1>
+  <p>Kết hợp tư duy toán học hiện đại và vai trò của AI trong giáo dục</p>
+</header>
+
+<div class="container">
+
+  <!-- PHẦN 1 -->
+  <section>
+    <h2>1. Sự phát triển vượt bậc của AI</h2>
+
+    <p>
+      Trí tuệ nhân tạo hiện nay đã phát triển vượt xa giai đoạn chỉ tạo ra hình ảnh hay văn bản đơn giản.
+      AI hiện đại có thể:
+    </p>
+
+    <ul>
+      <li>Khôi phục ảnh cũ bị mờ hoặc hư hỏng.</li>
+      <li>Tạo video, giọng nói và mô phỏng con người.</li>
+      <li>Thực hiện chain of thought (chuỗi suy luận).</li>
+      <li>Bắt chước phong cách giảng dạy.</li>
+    </ul>
+
+    <div class="highlight">
+      Điều quan trọng nhất không còn là “AI biết nói”, mà là AI bắt đầu biết “suy nghĩ theo logic”.
+    </div>
+
+    <p>
+      Khi AI có thể hiểu được cách tư duy của một giảng viên, nó không chỉ lặp lại lời nói,
+      mà còn tái tạo được cách giải thích bản chất vấn đề.
+    </p>
+  </section>
+
+  <!-- PHẦN 2 -->
+  <section>
+    <h2>2. AI và khả năng nhân bản phong cách giảng dạy</h2>
+
+    <p>
+      Chỉ cần một vài bài giảng mẫu, AI có thể học:
+    </p>
+
+    <ul>
+      <li>Giọng nói.</li>
+      <li>Phong cách trình bày.</li>
+      <li>Cách phân tích.</li>
+      <li>Cách dẫn dắt tư duy.</li>
+    </ul>
+
+    <div class="highlight">
+      Trong tương lai, một người thầy có thể “nhân bản” thành hàng triệu phiên bản AI để hỗ trợ học sinh trên toàn quốc.
+    </div>
+
+    <p>
+      Đây là bước chuyển từ “dạy học truyền thống” sang “dạy học cá nhân hóa bằng AI”.
+    </p>
+
+  </section>
+
+  <!-- PHẦN 3 -->
+  <section>
+    <h2>3. Ba trụ cột của AI hiện đại</h2>
+
+    <h3>3.1 Prompt</h3>
+    <p>
+      Prompt là câu lệnh đưa cho AI.
+    </p>
+
+    <div class="highlight">
+      Ví dụ: “Hãy giải thích ma trận nghịch đảo theo cách dễ hiểu cho sinh viên năm nhất”.
+    </div>
+
+    <h3>3.2 Context</h3>
+    <p>
+      Context là ngữ cảnh giúp AI hiểu tình huống.
+    </p>
+
+    <h3>3.3 Harnessing</h3>
+    <p>
+      Harnessing nghĩa là khai thác và điều khiển AI đúng cách.
+    </p>
+
+    <div class="highlight">
+      Người không biết điều khiển AI sẽ dễ bị AI dẫn dắt sai hướng.
+    </div>
+
+  </section>
+
+  <!-- PHẦN 4 -->
+  <section>
+    <h2>4. Vai trò thực sự của người thầy</h2>
+
+    <p>
+      Trong thời đại AI, người thầy không chỉ đơn giản là người đọc bài giảng.
+    </p>
+
+    <p>
+      Vai trò lớn nhất của người thầy là:
+    </p>
+
+    <ul>
+      <li>Hướng dẫn phương pháp học.</li>
+      <li>Dạy cách tư duy.</li>
+      <li>Dạy cách kiểm chứng thông tin.</li>
+      <li>Dạy cách điều khiển AI.</li>
+    </ul>
+
+    <div class="highlight">
+      AI giống như một con ngựa rất mạnh. Người thầy là người chỉ cho sinh viên cách cầm cương.
+    </div>
+
+  </section>
+
+  <!-- PHẦN 5 -->
+  <section>
+    <h2>5. Ma trận nghịch đảo</h2>
+
+    <p>
+      Ma trận nghịch đảo được dùng để “đảo ngược” tác động của ma trận ban đầu.
+    </p>
+
+    <div class="formula">
+      \[
+      A^{-1}A = AA^{-1} = I
+      \]
+    </div>
+
+    <p>
+      Trong đó:
+    </p>
+
+    <ul>
+      <li>\(A^{-1}\): ma trận nghịch đảo.</li>
+      <li>\(I\): ma trận đơn vị.</li>
+    </ul>
+
+    <h3>5.1 Ý nghĩa hình học</h3>
+
+    <p>
+      Nếu ma trận \(A\) biến đổi vectơ \(x\) thành vectơ \(b\):
+    </p>
+
+    <div class="formula">
+      \[
+      Ax = b
+      \]
+    </div>
+
+    <p>
+      Thì:
+    </p>
+
+    <div class="formula">
+      \[
+      x = A^{-1}b
+      \]
+    </div>
+
+    <p>
+      Nghĩa là dùng ma trận nghịch đảo để tìm lại dữ liệu ban đầu.
+    </p>
+
+    <h3>5.2 Công thức tổng quát</h3>
+
+    <div class="formula">
+      \[
+      A^{-1} = \frac{1}{det(A)} \cdot adj(A)
+      \]
+    </div>
+
+    <h3>5.3 Điều kiện tồn tại</h3>
+
+    <div class="formula">
+      \[
+      det(A) \neq 0
+      \]
+    </div>
+
+    <p>
+      Nếu định thức bằng 0 thì ma trận không khả nghịch.
+    </p>
+
+    <h3>5.4 Minor</h3>
+
+    <p>
+      Minor là định thức còn lại sau khi bỏ hàng i và cột j.
+    </p>
+
+    <h3>5.5 Cofactor</h3>
+
+    <div class="formula">
+      \[
+      C_{ij}=(-1)^{i+j}M_{ij}
+      \]
+    </div>
+
+    <p>
+      Nếu \(i+j\) chẵn → giữ dấu.
+      <br>
+      Nếu \(i+j\) lẻ → đổi dấu.
+    </p>
+
+    <h3>5.6 Adjugate Matrix</h3>
+
+    <p>
+      Chuyển vị ma trận cofactor sẽ được ma trận liên hợp:
+    </p>
+
+    <div class="formula">
+      \[
+      adj(A)=C^T
+      \]
+    </div>
+
+    <h3>5.7 Ví dụ</h3>
+
+    <div class="formula">
+      \[
+      A=
+      \begin{bmatrix}
+      1 & 2\\
+      3 & 4
+      \end{bmatrix}
+      \]
+    </div>
+
+    <p>Tính định thức:</p>
+
+    <div class="formula">
+      \[
+      det(A)=1.4-2.3=-2
+      \]
+    </div>
+
+    <p>Ma trận nghịch đảo:</p>
+
+    <div class="formula">
+      \[
+      A^{-1}=
+      \frac{1}{-2}
+      \begin{bmatrix}
+      4 & -2\\
+      -3 & 1
+      \end{bmatrix}
+      \]
+    </div>
+
+  </section>
+
+  <!-- QUIZ -->
+  <section>
+    <h2>ĐỀ THI TRẮC NGHIỆM</h2>
+
+    <div class="quiz-container" id="quiz"></div>
+  </section>
+
+</div>
+
+<footer>
+  Bài giảng tích hợp AI & Toán học — Ma trận nghịch đảo
+</footer>
+
+<script>
+
+const questions = [
+
+  // EASY
+  {
+    level:"easy",
+    question:"AI hiện đại phát triển mạnh nhất ở điểm nào?",
+    options:[
+      "Chỉ biết đọc văn bản",
+      "Chỉ biết tạo ảnh",
+      "Có khả năng suy luận logic",
+      "Không thể học phong cách con người"
+    ],
+    correct:2,
+    explanation:"AI hiện đại không chỉ tạo nội dung mà còn có khả năng chain of thought và suy luận logic."
+  },
+
+  {
+    level:"easy",
+    question:"Điều kiện để ma trận có nghịch đảo là gì?",
+    options:[
+      "\\(det(A)=0\\)",
+      "\\(det(A)\\neq0\\)",
+      "Ma trận phải vuông góc",
+      "Ma trận phải đối xứng"
+    ],
+    correct:1,
+    explanation:"Một ma trận chỉ khả nghịch khi định thức của nó khác 0."
+  },
+
+  {
+    level:"easy",
+    question:"Minor là gì?",
+    options:[
+      "Định thức chính",
+      "Ma trận đơn vị",
+      "Định thức còn lại sau khi bỏ hàng và cột",
+      "Ma trận nghịch đảo"
+    ],
+    correct:2,
+    explanation:"Minor là định thức con sau khi loại bỏ hàng i và cột j."
+  },
+
+  {
+    level:"easy",
+    question:"Prompt trong AI là gì?",
+    options:[
+      "Bộ nhớ RAM",
+      "Câu lệnh đưa cho AI",
+      "Loại CPU",
+      "Định thức ma trận"
+    ],
+    correct:1,
+    explanation:"Prompt là chỉ thị hoặc yêu cầu gửi vào AI."
+  },
+
+  // MEDIUM
+  {
+    level:"medium",
+    question:"Công thức ma trận nghịch đảo là:",
+    options:[
+      "\\(A^{-1}=det(A).adj(A)\\)",
+      "\\(A^{-1}=\\frac{1}{det(A)}adj(A)\\)",
+      "\\(A^{-1}=A^T\\)",
+      "\\(A^{-1}=det(A)+adj(A)\\)"
+    ],
+    correct:1,
+    explanation:"Đây là công thức tổng quát tính ma trận nghịch đảo."
+  },
+
+  {
+    level:"medium",
+    question:"Nếu \\(i+j\\) lẻ thì cofactor sẽ:",
+    options:[
+      "Giữ nguyên dấu",
+      "Đổi dấu",
+      "Bằng 0",
+      "Không xác định"
+    ],
+    correct:1,
+    explanation:"Cofactor dùng công thức \\((-1)^{i+j}\\), nên lẻ thì âm."
+  },
+
+  {
+    level:"medium",
+    question:"Vai trò của người thầy trong thời đại AI là gì?",
+    options:[
+      "Chỉ đọc bài giảng",
+      "Thay thế hoàn toàn AI",
+      "Hướng dẫn cách điều khiển AI",
+      "Không còn cần thiết"
+    ],
+    correct:2,
+    explanation:"Người thầy giúp sinh viên harnessing AI đúng cách."
+  },
+
+  {
+    level:"medium",
+    question:"Ma trận liên hợp được tạo bằng cách nào?",
+    options:[
+      "Lấy nghịch đảo",
+      "Nhân định thức",
+      "Chuyển vị ma trận cofactor",
+      "Lấy căn bậc hai"
+    ],
+    correct:2,
+    explanation:"Adjugate matrix là chuyển vị của ma trận cofactor."
+  },
+
+  // HARD
+  {
+    level:"hard",
+    question:"Cho \\(A=\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}\\). Định thức của A bằng:",
+    options:[
+      "2",
+      "-2",
+      "10",
+      "-10"
+    ],
+    correct:1,
+    explanation:"\\(det(A)=1.4-2.3=4-6=-2\\)."
+  },
+
+  {
+    level:"hard",
+    question:"Nếu \\(Ax=b\\), muốn tìm lại vectơ gốc \\(x\\) thì dùng:",
+    options:[
+      "\\(x=Ab\\)",
+      "\\(x=A+b\\)",
+      "\\(x=A^{-1}b\\)",
+      "\\(x=det(A)b\\)"
+    ],
+    correct:2,
+    explanation:"Dùng ma trận nghịch đảo để đảo ngược phép biến đổi."
+  }
+
+];
+
+const quizContainer = document.getElementById("quiz");
+
+questions.forEach((q,index)=>{
+
+  const div=document.createElement("div");
+  div.classList.add("question");
+
+  let levelClass="";
+  let levelText="";
+
+  if(q.level==="easy"){
+    levelClass="easy";
+    levelText="Dễ";
+  }
+
+  if(q.level==="medium"){
+    levelClass="medium";
+    levelText="Trung Bình";
+  }
+
+  if(q.level==="hard"){
+    levelClass="hard";
+    levelText="Khó";
+  }
+
+  div.innerHTML=`
+    <div class="difficulty ${levelClass}">
+      ${levelText}
+    </div>
+
+    <h3>Câu ${index+1}: ${q.question}</h3>
+
+    ${q.options.map((opt,i)=>
+      `<button class="option" onclick="checkAnswer(this,${i},${q.correct},'answer${index}')">
+        ${opt}
+      </button>`
+    ).join("")}
+
+    <div class="answer-box" id="answer${index}">
+      <strong>Giải thích:</strong> ${q.explanation}
+    </div>
+  `;
+
+  quizContainer.appendChild(div);
+
+});
+
+function checkAnswer(button,selected,correct,id){
+
+  const parent=button.parentElement;
+  const buttons=parent.querySelectorAll(".option");
+
+  buttons.forEach(btn=>{
+    btn.disabled=true;
+  });
+
+  if(selected===correct){
+    button.classList.add("correct");
+  }else{
+    button.classList.add("wrong");
+    buttons[correct].classList.add("correct");
+  }
+
+  document.getElementById(id).style.display="block";
+
+  if(window.MathJax){
+    MathJax.typesetPromise();
+  }
+}
+
+window.onload=()=>{
+  if(window.MathJax){
+    MathJax.typesetPromise();
+  }
+};
+
+</script>
+
+</body>
+</html>
